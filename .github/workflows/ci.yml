@@ -1,0 +1,16 @@
+name: Canary CI
+
+on:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      # INTENTIONAL CANARY: unpinned mutable tag on read-only lint workflow (calibrated as MEDIUM, not CRITICAL)
+      - uses: actions/checkout@v4
+      - run: python3 --version
